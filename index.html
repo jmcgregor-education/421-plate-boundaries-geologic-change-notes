@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 4.2: Density, Boundaries &amp; Geologic Features</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1e8d8; --surface:#faf5ea; --surface-2:#e9dec9; --line:#d3c2a5;
+  --ink:#2e231b; --muted:#6c5a49;
+  --teal:#b04a19; --teal-deep:#8c3519; --gold:#8a5a12; --ember:#b5341f;
+  --normal:#ec7a34; --reversed:#2e2621;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --cue-w:11rem;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
+img,svg{max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--teal)}
+a:hover{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Hero */
+.hero{border-bottom:1px solid var(--line);background:#e6d8bf}
+.hero-stripes{display:block;width:100%;height:auto}
+.hero-text{max-width:68rem;margin:0 auto;padding:2.25rem 1.25rem 2.5rem}
+.course{color:var(--muted);font-size:.95rem;margin:0 0 .5rem}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.05;margin:0 0 1rem;letter-spacing:-.01em;max-width:18ch}
+.lede{font-family:var(--serif);font-size:1.25rem;line-height:1.55;max-width:40rem;margin:0;color:#4a3b2f}
+
+/* Cornell layout */
+main{max-width:68rem;margin:0 auto;padding:0 1.25rem 4rem}
+.part,.howto{display:grid;grid-template-columns:var(--cue-w) minmax(0,1fr);gap:0 2.25rem;padding:3rem 0;border-bottom:1px solid var(--line)}
+.part:last-of-type{border-bottom:none}
+.cues{border-right:2px solid var(--line);padding-right:1.25rem}
+.cues-inner{position:sticky;top:calc(1rem + env(safe-area-inset-top,0px))}
+.cues h3{font-family:var(--sans);font-weight:600;font-size:.85rem;color:var(--muted);margin:0 0 .6rem}
+.cues ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.cues li{font-size:.92rem;line-height:1.3;color:var(--gold)}
+.content{max-width:44rem;min-width:0}
+@media (max-width:760px){
+  .part,.howto{grid-template-columns:1fr;padding:2.25rem 0}
+  .cues{border-right:none;border-left:2px solid var(--line);padding:0 0 0 .9rem;margin-bottom:1.25rem}
+  .cues-inner{position:static}
+  .cues ul{flex-direction:row;flex-wrap:wrap;gap:.35rem 1rem}
+}
+.part-num{font-family:var(--serif);color:var(--teal);font-size:1rem;margin:0 0 .25rem}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;margin:0 0 1rem}
+h4{font-family:var(--serif);font-weight:600;font-size:1.25rem;margin:2rem 0 .5rem}
+p{margin:0 0 1rem}
+ul,ol{padding-left:1.3rem;margin:0 0 1rem}
+li{margin-bottom:.35rem}
+strong{color:#1f1611;font-weight:600}
+.term{color:var(--gold);font-weight:600}
+.targets li::marker{color:var(--teal);font-family:var(--serif)}
+
+/* Callouts & figures */
+.callout{background:var(--surface);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:1rem 1.15rem;margin:1.5rem 0}
+.callout.gold{border-left-color:var(--gold)}
+.callout h5{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin:0 0 .4rem}
+.callout p:last-child{margin-bottom:0}
+.formula{font-family:var(--serif);font-size:1.35rem;text-align:center;margin:.5rem 0 .75rem;color:#1f1611}
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1.5rem 0}
+.figure svg{display:block;width:100%;height:auto}
+.figcap{color:var(--muted);font-size:.92rem;margin:.75rem 0 0}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 0}
+.btn{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:.45rem .85rem;font-size:.95rem;min-height:2.5rem}
+.btn:hover{border-color:var(--teal)}
+.btn[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal);color:#fff}
+.btn.primary{background:var(--teal-deep);border-color:var(--teal);color:#fff}
+.slider-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:.75rem}
+.slider-row label{font-size:.95rem;color:var(--muted)}
+input[type=range]{flex:1;min-width:12rem;accent-color:var(--teal)}
+.readout{font-family:var(--serif);font-size:1.05rem;color:#1f1611;min-height:1.6em;margin:.6rem 0 0}
+.live{min-height:3.2em}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+
+/* Optional video */
+.vid{margin:1.5rem 0}
+.vid .tag{font-size:.85rem;color:var(--muted);margin:0 0 .4rem}
+.vid-frame{position:relative;aspect-ratio:16/9;background:#2e2621;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.vid-frame iframe,.vid-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vid-load{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#2e2621 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.vid-load::before{content:"";position:absolute;inset:0;background:rgba(26,21,18,.35)}
+.vid-play{position:relative;display:flex;align-items:center;gap:.6rem;background:#8c3519;color:#fff;border-radius:999px;padding:.6rem 1.1rem;font-weight:600}
+.vid-play svg{width:1rem;height:1rem;fill:#fff}
+.vid-cap{font-size:.92rem;color:var(--muted);margin:.5rem 0 0}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.video{display:flex;gap:.9rem;align-items:flex-start;background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:.85rem 1rem;margin:1.25rem 0}
+.video .tag{font-size:.82rem;color:var(--muted);margin:0}
+.video p{margin:0}
+
+/* Check yourself */
+.check{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.15rem 1.25rem;margin:2rem 0 1.25rem}
+.check h4,.notebook h4{margin-top:0}
+.check ol{padding-left:1.25rem}
+.check li{margin-bottom:1rem}
+.reveal{background:none;border:1px solid var(--line);border-radius:6px;padding:.3rem .7rem;font-size:.9rem;color:var(--teal);margin-top:.35rem}
+.reveal:hover{border-color:var(--teal)}
+.answer{border-left:3px solid var(--teal);padding:.4rem 0 .4rem .85rem;margin-top:.5rem;color:#3a2d23}
+.notebook{background:var(--surface);border:2px solid #c98a3a;border-radius:10px;padding:1.15rem 1.25rem;margin:1.25rem 0 0}
+.notebook ol{padding-left:1.25rem;margin-bottom:0}
+.sketch{color:var(--gold);font-weight:600}
+.sources{font-size:.92rem;color:var(--muted)}
+.sources li{margin-bottom:.5rem}
+
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--line:#bbb;--ink:#111;--muted:#444;--teal:#8c3519;--gold:#7a5a00;--teal-deep:#8c3519;--normal:#8c3519;--reversed:#ddd;color-scheme:light}
+  body{font-size:11pt}
+  strong,.formula,.readout{color:#000}
+  .lede{color:#222}
+  .hero-stripes,.reveal,.controls,.slider-row,.video,.vid{display:none}
+  .answer[hidden]{display:block}
+  .part{padding:1.25rem 0}
+  .check,.callout,.figure,.notebook{break-inside:avoid}
+  .cues-inner{position:static}
+}
+
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem}
+.tabx{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.9rem;min-height:2.5rem}
+.tabx:hover{border-color:var(--teal)}
+.tabx[aria-selected="true"]{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep)}
+.sel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:.4rem .5rem;min-height:2.5rem;font:inherit;color:inherit;max-width:100%}
+.hint-label{font-size:.92rem;color:var(--muted)}
+.qdot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;border:1px solid #2b2421;margin:0 .25rem 0 .6rem;vertical-align:-1px}
+.legend-inline{font-size:.9rem;color:var(--muted)}
+.facts th{width:8rem;color:var(--muted)}
+.facts{min-width:0}
+@media print{.tabs,#quakeBtn{display:none}}
+.vid{margin:1.5rem 0}
+.vid .tag{font-size:.85rem;color:var(--muted);margin:0 0 .4rem}
+.vid-frame{position:relative;aspect-ratio:16/9;background:#2e2621;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.vid-frame iframe,.vid-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vid-load{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#2e2621 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.vid-load::before{content:"";position:absolute;inset:0;background:rgba(26,21,18,.35)}
+.vid-play{position:relative;display:flex;align-items:center;gap:.6rem;background:#8c3519;color:#fff;border-radius:999px;padding:.6rem 1.1rem;font-weight:600}
+.vid-play svg{width:1rem;height:1rem;fill:#fff}
+.vid-cap{font-size:.92rem;color:var(--muted);margin:.5rem 0 0}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+@media print{.vid{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="hero-stripes" viewBox="0 0 1200 120" preserveAspectRatio="none" role="img" aria-label="Cross section of a plate sinking beneath a mountain range">
+    <rect width="1200" height="120" fill="#4a3528"/>
+    <path d="M0 40 L520 46 L600 52 L1200 120 L1200 120 L0 120Z" fill="#3b1d14"/>
+    <path d="M0 40 L520 46 L600 52 L780 120 L740 120 L590 64 L0 60Z" fill="#5b4d43"/>
+    <path d="M600 52 L640 30 L700 26 L760 10 L800 24 L860 18 L1200 26 L1200 70 L760 74 Z" fill="#a08a66"/>
+    <path d="M748 16 L760 10 L772 16 Z" fill="#d9452f"/>
+    <path d="M0 0 L1200 0 L1200 26 L860 18 L800 24 L760 10 L700 26 L640 30 L600 52 L520 46 L0 40Z" fill="#5f7b7c" opacity=".55"/>
+    <ellipse cx="760" cy="80" rx="40" ry="14" fill="#ec7a34" opacity=".8"/>
+  </svg>
+  <div class="hero-text">
+    <p class="course">Earth Systems Science, Unit 4.2</p>
+    <h1>Density, Boundaries &amp; Geologic Features</h1>
+    <p class="lede">Plates pull apart, crash together, and grind past each other. Which one sinks, what rises, and what gets built all comes down to density. Over hundreds of millions of years, the same processes assemble whole supercontinents and tear them apart again, and Texas has the scars to prove it.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="howto" aria-labelledby="howto-h">
+  <div class="cues" aria-hidden="true"></div>
+  <div class="content">
+    <h2 id="howto-h" style="font-size:1.5rem">Before you start</h2>
+    <p>Work through the five parts in order. Each part ends with <strong>Check yourself</strong> questions you can reveal and <strong>In your notebook</strong> prompts to answer by hand, including the sketches. You’ll turn these pages in to the Notes assignment.</p>
+    <p>Start a new notebook page with the title <strong>Unit 4.2: Density, Boundaries &amp; Geologic Features</strong>, your name, and today’s date.</p>
+    <p style="margin-bottom:.4rem"><strong>By the end of this lesson, I can:</strong></p>
+    <ol class="targets">
+      <li>Explain how composition and temperature affect the density of plates, and how density decides what happens when plates meet.</li>
+      <li>Describe the motion, processes, and features of divergent, convergent, and transform boundaries.</li>
+      <li>Use the pattern of earthquakes and volcanoes to identify a type of plate boundary.</li>
+      <li>Explain how the supercontinent cycle changes Earth’s surface and its other systems over long periods of time, using Texas as an example.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PART 1 ================= -->
+<section class="part" id="part1" aria-labelledby="p1-h">
+  <aside class="cues"><div class="cues-inner"><h3>Key terms</h3><ul>
+    <li>Density</li><li>Buoyancy</li><li>Continental crust</li><li>Oceanic crust</li><li>Subduction</li><li>Collision</li>
+  </ul></div></aside>
+  <div class="content">
+    <p class="part-num">Part 1</p>
+    <h2 id="p1-h">Density decides</h2>
+    <p>In 4.1 you saw that old ocean plates sink at trenches and pull the rest of the plate along. Now for the why. <span class="term">Density</span> is how much mass is packed into a given volume. Less dense material floats on denser material; this upward push is called <span class="term">buoyancy</span>. Wood floats on water, and oil floats on vinegar. Plates behave the same way on the mantle beneath them.</p>
+
+    <h4>Two kinds of crust</h4>
+    <p>The two kinds of crust are made of different rock, so they have different densities.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th></th><th>Continental crust</th><th>Oceanic crust</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Typical rock</th><td>Granite and similar rocks, rich in lighter elements like silicon and aluminum</td><td>Basalt, richer in heavier iron and magnesium</td></tr>
+        <tr><th scope="row">Density</th><td>About 2.7 g/cm³ (less dense)</td><td>About 3.0 g/cm³ (more dense)</td></tr>
+        <tr><th scope="row">Thickness</th><td>Thick, often 30–50 km</td><td>Thin, about 5–10 km</td></tr>
+        <tr><th scope="row">Age</th><td>Can be billions of years old</td><td>No older than about 180 million years</td></tr>
+      </tbody>
+    </table></div>
+    <p><span class="term">Continental crust</span> is thick and buoyant, so it rides high and resists sinking. <span class="term">Oceanic crust</span> is thinner and denser.</p>
+
+    <h4>Temperature matters too</h4>
+    <p>Most materials shrink slightly as they cool, which packs the same mass into less space and raises their density. Brand-new ocean lithosphere at a ridge is hot and relatively buoyant. As it moves away from the ridge over millions of years, it cools, gets denser, and sits lower. Old, cold ocean lithosphere can become <strong>denser than the asthenosphere beneath it</strong>. That’s what lets it sink at a trench and drive slab pull.</p>
+
+    <h4>What happens when plates meet</h4>
+    <p>When two plates move toward each other, density decides the outcome:</p>
+    <ul>
+      <li><span class="term">Subduction</span>: if one plate is denser, it sinks beneath the other and descends into the mantle. Ocean plates always subduct beneath continents. When two ocean plates meet, the older, colder, denser one sinks.</li>
+      <li><span class="term">Collision</span>: when two continents meet, neither is dense enough to sink very far. They crumple and pile up instead.</li>
+    </ul>
+
+    <div class="figure">
+      <p style="margin:0 0 .5rem"><strong>Try it:</strong> pick two plates and push them together.</p>
+      <div class="controls" style="margin-top:0">
+        <label for="plateA" class="hint-label">Plate A</label>
+        <select id="plateA" class="sel">
+          <option value="cont">Continental</option>
+          <option value="young">Young oceanic (warm)</option>
+          <option value="old" selected>Old oceanic (cold)</option>
+        </select>
+        <label for="plateB" class="hint-label">Plate B</label>
+        <select id="plateB" class="sel">
+          <option value="cont" selected>Continental</option>
+          <option value="young">Young oceanic (warm)</option>
+          <option value="old">Old oceanic (cold)</option>
+        </select>
+        <button class="btn primary" type="button" id="collide">Push them together</button>
+      </div>
+      <p class="readout live" id="collideOut" aria-live="polite">Choose two plates and press the button.</p>
+    </div>
+
+    <div class="check">
+      <h4>Check yourself</h4>
+      <ol>
+        <li>Why does continental crust resist sinking into the mantle?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>It’s made of less dense rock (like granite) and it’s thick, so it’s buoyant and rides high on the mantle.</div></li>
+        <li>An ocean plate is 150 million years old. Is it more or less dense than when it formed at the ridge? Why?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>More dense. It has cooled for 150 million years, and cooling makes rock contract and become denser.</div></li>
+        <li>Two ocean plates converge. One is 20 million years old and the other is 120 million years old. Which one subducts?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>The 120-million-year-old plate. It has had more time to cool, so it’s colder and denser.</div></li>
+      </ol>
+    </div>
+
+    <div class="notebook">
+      <h4>In your notebook</h4>
+      <ol>
+        <li>Copy the continental vs. oceanic crust comparison (rock type, density, thickness, age).</li>
+        <li>Explain in two sentences how <em>composition</em> and <em>temperature</em> each affect the density of a plate.</li>
+        <li>Write the rule for what happens when plates converge: when does subduction happen, and when does collision happen?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 2 ================= -->
+<section class="part" id="part2" aria-labelledby="p2-h">
+  <aside class="cues"><div class="cues-inner"><h3>Key terms</h3><ul>
+    <li>Plate boundary</li><li>Divergent boundary</li><li>Continental rift</li><li>Rift valley</li><li>Normal fault</li><li>Decompression melting</li><li>Hydrothermal vent</li>
+  </ul></div></aside>
+  <div class="content">
+    <p class="part-num">Part 2</p>
+    <h2 id="p2-h">Where plates pull apart</h2>
+    <p>A <span class="term">plate boundary</span> is where two plates meet. There are three types, named for how the plates move: apart, together, or past each other. Use the explorer below for Parts 2, 3, and 4. Each tab shows one kind of boundary in cross section.</p>
+
+    <div class="figure" id="explorer">
+      <div class="tabs" role="tablist" aria-label="Plate boundary types">
+        <button class="tabx" role="tab" type="button" data-scene="rift" aria-selected="true">Continental rift</button>
+        <button class="tabx" role="tab" type="button" data-scene="ridge" aria-selected="false">Mid-ocean ridge</button>
+        <button class="tabx" role="tab" type="button" data-scene="oc" aria-selected="false">Ocean–continent</button>
+        <button class="tabx" role="tab" type="button" data-scene="oo" aria-selected="false">Ocean–ocean</button>
+        <button class="tabx" role="tab" type="button" data-scene="cc" aria-selected="false">Continent–continent</button>
+        <button class="tabx" role="tab" type="button" data-scene="tf" aria-selected="false">Transform</button>
+      </div>
+      <svg id="sceneSvg" viewBox="0 0 640 300" role="img" aria-labelledby="sceneTitle"><title id="sceneTitle">Plate boundary cross section</title></svg>
+      <div class="controls">
+        <button class="btn" type="button" id="quakeBtn" aria-pressed="false">Show earthquakes</button>
+        <span class="legend-inline" id="quakeLegend" hidden><span class="qdot" style="background:#ffd166"></span>Shallow <span class="qdot" style="background:#ec7a34"></span>Intermediate <span class="qdot" style="background:#b5341f"></span>Deep</span>
+      </div>
+      <div class="table-wrap"><table class="facts" id="sceneFacts"><tbody></tbody></table></div>
+      <p class="figcap">Simplified diagrams, not to scale. Arrows show plate motion.</p>
+    </div>
+
+    <p>At a <span class="term">divergent boundary</span>, plates move apart. Because new crust is made there, divergent boundaries are sometimes called constructive boundaries. There are two kinds.</p>
+
+    <h4>Continental rifts</h4>
+    <p>A <span class="term">continental rift</span> forms where a continent is being stretched apart. Hot mantle rock pushes up against the plate from below, softens it, and stretches it thin. The crust cracks along <span class="term">normal faults</span>, where blocks slide down as the crust pulls apart. Blocks between the faults drop down to form a long <span class="term">rift valley</span>. Rifts have earthquakes and often volcanoes. The East African Rift, where eastern Africa is slowly splitting from the rest of the continent, is an active example. The Basin and Range region of Nevada and Utah is a wide zone of rifting in the United States.</p>
+    <p>Where does the magma come from? As the plate stretches and thins, pressure on the hot mantle rock below drops. Lower pressure lets the rock melt even though it hasn’t gotten any hotter. This is called <span class="term">decompression melting</span>.</p>
+
+    <h4>From rift to ocean</h4>
+    <p>If rifting continues, the continent splits completely, seawater floods in, and a new ocean is born. The Red Sea is a young ocean forming this way as Arabia pulls away from Africa. As spreading goes on, the rift becomes a mid-ocean ridge, the kind of boundary you studied in 4.1. Mid-ocean ridges are the only places on Earth where new ocean lithosphere is made, and their undersea volcanoes produce more lava than all other volcanoes combined.</p>
+    <figure class="vid" style="margin-left:0;margin-right:0">
+      <p class="tag">Optional video</p>
+      <div class="vid-frame"><video controls playsinline preload="none" src="https://animations.geol.ucsb.edu/3_downloads/M1GTect/eSoAtlCutGlobeMovies/SoAtlCutGlobe.mp4" aria-label="Animation: South America and Africa rift apart, forming the South Atlantic Ocean"></video></div>
+      <figcaption class="vid-cap">South America and Africa rift apart to form the South Atlantic, from continental rift to young ocean to wide ocean (animation by Tanya Atwater, UC Santa Barbara; linked in the Johnson textbook, section 2.4).</figcaption>
+    </figure>
+
+    <p>Many ridges have <span class="term">hydrothermal vents</span>, cracks where seawater seeps into the hot rock, heats up, and gushes back out loaded with dissolved minerals. In 1977, scientists in the submersible <em>Alvin</em> discovered entire communities of organisms living around vents in total darkness, fed by bacteria that make food from chemicals instead of sunlight.</p>
+
+    <div class="check">
+      <h4>Check yourself</h4>
+      <ol>
+        <li>What happens to the crust at a continental rift, and what landform does it create?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>The crust is stretched and thinned, cracks along normal faults, and blocks drop down to form a rift valley.</div></li>
+        <li>How can rock melt at a rift or ridge without getting hotter?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>Decompression melting. As plates pull apart, pressure on the hot rock below drops, and lower pressure lets it melt.</div></li>
+        <li>The Red Sea is long, narrow, and has new ocean crust in its center. What stage of divergence does it represent?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>A young ocean: a continental rift that has split all the way through and started forming ocean crust, on its way to becoming a wider ocean like the Atlantic.</div></li>
+      </ol>
+    </div>
+
+    <div class="notebook">
+      <h4>In your notebook</h4>
+      <ol>
+        <li><span class="sketch">Sketch:</span> Draw a continental rift in cross section. Label the rift valley, normal faults, rising magma, and arrows showing plate motion.</li>
+        <li>Describe the steps from a continental rift to a wide ocean, using the East African Rift, the Red Sea, and the Atlantic as examples of each step.</li>
+        <li>Explain decompression melting in your own words.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 3 ================= -->
+<section class="part" id="part3" aria-labelledby="p3-h">
+  <aside class="cues"><div class="cues-inner"><h3>Key terms</h3><ul>
+    <li>Convergent boundary</li><li>Subduction zone</li><li>Trench</li><li>Flux melting</li><li>Volcanic arc</li><li>Island arc</li><li>Accreted terrane</li><li>Foreland basin</li>
+  </ul></div></aside>
+  <div class="content">
+    <p class="part-num">Part 3</p>
+    <h2 id="p3-h">Where plates collide</h2>
+    <p>At a <span class="term">convergent boundary</span>, plates move toward each other. Because ocean lithosphere is destroyed at many of them, they’re sometimes called destructive boundaries. What happens depends on the density of the plates involved. Use the three convergent tabs in the explorer as you read.</p>
+
+    <h4>Subduction zones</h4>
+    <p>A <span class="term">subduction zone</span> is where a dense ocean plate sinks beneath another plate. As it bends down, it creates a deep ocean <span class="term">trench</span>. Trenches can be more than twice as deep as the ocean floor around them; the Mariana Trench in the western Pacific reaches about 11 km deep.</p>
+    <p>Subduction zones make volcanoes in a surprising way. The sinking slab carries water, locked inside its minerals. As it descends, heat and pressure squeeze that water out into the hot mantle above it. Water lowers the melting point of rock, so the mantle partly melts. This is called <span class="term">flux melting</span>. The magma is less dense than the rock around it, so it rises and erupts, building a curved chain of volcanoes.</p>
+    <ul>
+      <li><strong>Ocean–continent:</strong> the ocean plate always subducts. The volcanoes form a <span class="term">volcanic arc</span> on the continent. Examples: the Andes of South America and the Cascade Range of Washington and Oregon.</li>
+      <li><strong>Ocean–ocean:</strong> the older, denser ocean plate subducts. The volcanoes rise from the seafloor and can form an <span class="term">island arc</span>. Examples: the Aleutian Islands of Alaska and the Lesser Antilles in the Caribbean.</li>
+    </ul>
+    <p>Subduction zones also produce Earth’s largest earthquakes. The plates can lock together, build up strain for centuries, and then slip suddenly. They are the only places with faults large enough for magnitude 9 earthquakes, and because the fault is under the ocean, they can launch giant tsunamis, like those in the Indian Ocean in 2004 and Japan in 2011.</p>
+    <p>Subduction also builds continents. Seafloor sediment and small pieces of land riding on the sinking plate can be too buoyant to subduct. They get scraped off and welded onto the edge of the continent as <span class="term">accreted terranes</span>. Much of western North America, including large parts of California, was added this way.</p>
+
+    <figure class="vid" style="margin-left:0;margin-right:0">
+      <p class="tag">Optional video</p>
+      <div class="vid-frame">
+        <button class="vid-load" type="button" data-yt="6wJBOk9xjto" data-title="Plate Tectonics Basics 1" style="background-image:url('https://i.ytimg.com/vi/6wJBOk9xjto/hqdefault.jpg')" aria-label="Play video: Plate Tectonics Basics 1">
+          <span class="vid-play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L9 5 L2 9z"/></svg>Play video</span>
+        </button>
+      </div>
+      <figcaption class="vid-cap">Plate Tectonics Basics 1 (about 9 minutes), an animation from UT Dallas geologist Robert Stern showing how ocean lithosphere forms at ridges and sinks at subduction zones, including how the volcanic arc forms. Linked in the Johnson textbook, chapter 2.</figcaption>
+    </figure>
+
+    <h4>Continental collisions</h4>
+    <p>When an ocean basin closes completely, the continents on either side meet. Both are too buoyant to subduct, so they collide, crumple, and stack up into huge mountain ranges. With no subduction, there’s no magma, so <strong>collision zones have tall mountains and many earthquakes, but almost no volcanoes</strong>. Their earthquakes are spread across a broad area, sometimes hundreds of kilometers from the boundary. The Himalayas formed this way when India collided with Asia, and they’re still rising.</p>
+    <p>The weight of a big mountain range presses down on the plate next to it, creating a low area called a <span class="term">foreland basin</span> that fills with sediment. The Persian Gulf is a foreland basin pressed down by the nearby Zagros Mountains. You’ll see a Texas example in Part 5.</p>
+
+    <div class="check">
+      <h4>Check yourself</h4>
+      <ol>
+        <li>Why do volcanoes form above subduction zones but not at continental collisions?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>Subduction carries water down into the mantle, which causes flux melting and produces magma. In a collision, neither continent subducts, so no water is carried down and almost no magma forms.</div></li>
+        <li>What is the difference between a volcanic arc and an island arc?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>A volcanic arc forms on a continent at an ocean–continent subduction zone (like the Andes). An island arc forms on the seafloor at an ocean–ocean subduction zone, where the volcanoes grow into islands (like the Aleutians).</div></li>
+        <li>Why are subduction zones the only places that produce magnitude 9 earthquakes?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>They have the largest fault surfaces on Earth. The plates can lock together over huge areas, build up strain, and release it all at once.</div></li>
+      </ol>
+    </div>
+
+    <div class="notebook">
+      <h4>In your notebook</h4>
+      <ol>
+        <li><span class="sketch">Sketch:</span> Draw an ocean–continent subduction zone. Label the trench, the subducting slab, where flux melting happens, and the volcanic arc.</li>
+        <li>Make a three-column table for the three kinds of convergent boundaries (ocean–continent, ocean–ocean, continent–continent). For each, list which plate sinks (if any), the main features, whether there are volcanoes, and one real example.</li>
+        <li>Explain how subduction can make a continent bigger.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 4 ================= -->
+<section class="part" id="part4" aria-labelledby="p4-h">
+  <aside class="cues"><div class="cues-inner"><h3>Key terms</h3><ul>
+    <li>Transform boundary</li><li>Strike-slip fault</li><li>Fracture zone</li><li>Earthquake depth</li>
+  </ul></div></aside>
+  <div class="content">
+    <p class="part-num">Part 4</p>
+    <h2 id="p4-h">Sliding past and reading the evidence</h2>
+
+    <h4>Transform boundaries</h4>
+    <p>At a <span class="term">transform boundary</span>, plates slide horizontally past each other. Crust is neither made nor destroyed, so these are sometimes called conservative boundaries. The plates are joined along a <span class="term">strike-slip fault</span>, a fault where the movement is side to side rather than up and down. The plates don’t slide smoothly: they stick, build up strain, and then slip suddenly, causing shallow earthquakes. There’s little or no volcanism.</p>
+    <p>The San Andreas Fault in California is the best-known example: the Pacific plate is sliding northwest past the North American plate. Streams and roads that cross the fault get offset as the two sides move. Most transform faults, though, are on the seafloor, where they connect offset segments of mid-ocean ridges. The scars they leave across the ocean floor are called <span class="term">fracture zones</span>.</p>
+
+    <figure class="vid" style="margin-left:0;margin-right:0">
+      <p class="tag">Optional video</p>
+      <div class="vid-frame">
+        <button class="vid-load" type="button" data-yt="IDTBY5WDELg" data-title="Origin of the San Andreas Fault" style="background-image:url('https://i.ytimg.com/vi/IDTBY5WDELg/hqdefault.jpg')" aria-label="Play video: Origin of the San Andreas Fault">
+          <span class="vid-play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L9 5 L2 9z"/></svg>Play video</span>
+        </button>
+      </div>
+      <figcaption class="vid-cap">How the San Andreas Fault formed, as a mid-ocean ridge reached the North American subduction zone and the plate motion switched to sliding past (animation by Tanya Atwater; linked in the Johnson textbook, section 2.5).</figcaption>
+    </figure>
+
+    <h4>Reading the evidence</h4>
+    <p>Geologists can’t see plate boundaries directly, but they can map where earthquakes and volcanoes happen. Turn on <strong>Show earthquakes</strong> in the explorer above and step through all six tabs. Notice how the <span class="term">earthquake depth</span> changes:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Boundary</th><th>Earthquakes</th><th>Volcanoes</th></tr></thead>
+      <tbody>
+        <tr><td>Divergent (rift or ridge)</td><td>Shallow, in a narrow band along the boundary</td><td>Yes, from decompression melting</td></tr>
+        <tr><td>Transform</td><td>Shallow, along the fault</td><td>Little or none</td></tr>
+        <tr><td>Subduction (ocean–continent or ocean–ocean)</td><td>Shallow near the trench, getting deeper along the sinking slab (some deeper than 600 km)</td><td>Yes, in an arc on the overriding plate</td></tr>
+        <tr><td>Collision (continent–continent)</td><td>Shallow to intermediate, spread over a broad area</td><td>Almost none</td></tr>
+      </tbody>
+    </table></div>
+    <p>The key pattern: <strong>only subduction zones have deep earthquakes</strong>, and the quakes get deeper in the direction the slab is sinking. That sloping band of earthquakes traces the slab down into the mantle. If a map shows shallow quakes and no volcanoes along a fault, think transform. Shallow quakes with volcanoes along a long ridge or valley suggest divergent. A broad zone of quakes under high mountains with no volcanoes points to collision.</p>
+
+    <div class="check">
+      <h4>Check yourself</h4>
+      <ol>
+        <li>Why is a transform boundary called conservative?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>The plates slide past each other, so crust is neither created nor destroyed. It’s conserved.</div></li>
+        <li>A map shows a band of earthquakes that starts shallow near an ocean trench and gets deeper toward a chain of volcanoes on land. What type of boundary is it?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>An ocean–continent subduction zone. The deepening earthquakes trace the slab sinking beneath the continent, and the volcanoes are the volcanic arc.</div></li>
+        <li>A region has high mountains and frequent shallow earthquakes spread over a wide area, but no volcanoes. What type of boundary is likely?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>A continent–continent collision, like the Himalayas.</div></li>
+      </ol>
+    </div>
+
+    <div class="notebook">
+      <h4>In your notebook</h4>
+      <ol>
+        <li><span class="sketch">Sketch:</span> Draw a transform boundary from above (map view). Show the two plates, arrows for their motion, and a stream offset by the fault.</li>
+        <li>Copy the evidence table (earthquakes and volcanoes for each boundary type).</li>
+        <li>In one sentence, explain why only subduction zones have deep earthquakes.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 5 ================= -->
+<section class="part" id="part5" aria-labelledby="p5-h">
+  <aside class="cues"><div class="cues-inner"><h3>Key terms</h3><ul>
+    <li>Supercontinent</li><li>Wilson cycle</li><li>Rodinia</li><li>Pangaea</li><li>Passive margin</li>
+  </ul></div></aside>
+  <div class="content">
+    <p class="part-num">Part 5</p>
+    <h2 id="p5-h">Long-term global change</h2>
+    <p>Put all three boundary types together and run them for hundreds of millions of years, and you get a repeating pattern. Continents gather into a <span class="term">supercontinent</span>, the supercontinent rifts apart, oceans open and widen, oceans close again by subduction, and the continents collide into a new supercontinent. This is called the <span class="term">Wilson cycle</span>, after J. Tuzo Wilson, who described it in 1966. One full cycle takes roughly 500 million years.</p>
+    <p>Pangaea wasn’t the first supercontinent. An earlier one, <span class="term">Rodinia</span>, existed about 1.1 billion years ago and broke apart between about 800 and 600 million years ago. <span class="term">Pangaea</span> began breaking apart about 200 million years ago, and that breakup is still going on today as the Atlantic widens.</p>
+
+    <div class="figure">
+      <svg id="wilsonSvg" viewBox="0 0 640 230" role="img" aria-labelledby="wilsonTitle"><title id="wilsonTitle">Stage of the Wilson cycle</title></svg>
+      <div class="controls">
+        <button class="btn" type="button" id="wPrev">Previous stage</button>
+        <button class="btn primary" type="button" id="wNext">Next stage</button>
+        <span class="hint-label" id="wCount">Stage 1 of 6</span>
+      </div>
+      <p class="readout live" id="wText" aria-live="polite"></p>
+      <p class="figcap">Simplified cross sections, not to scale.</p>
+    </div>
+
+    <figure class="vid" style="margin-left:0;margin-right:0">
+      <p class="tag">Optional video</p>
+      <div class="vid-frame">
+        <button class="vid-load" type="button" data-yt="6o1HawAOTEI" data-title="Breakup of Pangaea and the opening of the North Atlantic" style="background-image:url('https://i.ytimg.com/vi/6o1HawAOTEI/hqdefault.jpg')" aria-label="Play video: Breakup of Pangaea and the opening of the North Atlantic">
+          <span class="vid-play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L9 5 L2 9z"/></svg>Play video</span>
+        </button>
+      </div>
+      <figcaption class="vid-cap">The breakup of Pangaea and the opening of the North Atlantic Ocean (animation by Tanya Atwater; linked in the Johnson textbook, section 2.4). Watch for the stages of the Wilson cycle.</figcaption>
+    </figure>
+
+    <h4>Changing more than the map</h4>
+    <p>Moving continents change Earth’s other systems too. This is the other half of the story from 3.4, where you saw evidence of ancient climates and mass extinctions:</p>
+    <ul>
+      <li><strong>Hydrosphere:</strong> opening and closing ocean gateways reroutes ocean currents, which carry heat around the planet. When Antarctica separated from South America, a current began circling Antarctica and cut it off from warmer water, which helped it ice over.</li>
+      <li><strong>Atmosphere and climate:</strong> the interior of a supercontinent is far from the ocean, so it tends to be very dry with extreme temperatures. Volcanic activity at rifts and subduction zones also adds carbon dioxide to the atmosphere.</li>
+      <li><strong>Biosphere:</strong> when a supercontinent breaks apart, populations get separated on different continents and evolve independently. When continents join, species that were separated come into contact and compete.</li>
+      <li><strong>Sea level:</strong> when ridges spread quickly, the hot, young, buoyant seafloor sits high and pushes ocean water up onto the continents, flooding them with shallow seas.</li>
+    </ul>
+
+    <h4>Texas: two halves of the cycle</h4>
+    <div class="callout gold">
+      <p><strong>Building a mountain range.</strong> About 310 to 290 million years ago, as Pangaea assembled, the southern continent Gondwana (which included today’s South America and Africa) collided with the southern edge of North America. The collision built the <strong>Ouachita Mountains</strong>, a range that curved from the Marathon area of West Texas up to near Dallas and on into Oklahoma and Arkansas. The weight of those mountains pressed down the land to their west, forming the <strong>Fort Worth Basin</strong>, a foreland basin that filled with sediment. One of those layers, the Barnett Shale, is now an important source of natural gas.</p>
+      <p style="margin-bottom:0"><strong>Opening an ocean.</strong> Starting around 200 million years ago, as Pangaea broke apart, rifting stretched the crust along the Texas coast, and by about 165 million years ago the <strong>Gulf of Mexico</strong> had begun to open. Today the Texas Gulf Coast is a <span class="term">passive margin</span>: the edge of a continent that is no longer a plate boundary, slowly piling up sediment carried in by rivers.</p>
+    </div>
+    <p>So what happened to the Ouachita Mountains? In Texas, they are almost completely worn down and buried beneath younger rock. You can still see their roots in a few places, like the Marathon area of West Texas, and the Ouachitas in Arkansas and Oklahoma are what’s left above ground. How mountains get worn down, carried away, and deposited somewhere else is the focus of Unit 5.</p>
+
+    <div class="check">
+      <h4>Check yourself</h4>
+      <ol>
+        <li>Put these Wilson cycle stages in order, starting with a supercontinent: ocean closes by subduction; continental rift; continents collide; wide ocean with a mid-ocean ridge.
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>Continental rift → wide ocean with a mid-ocean ridge → ocean closes by subduction → continents collide (forming a new supercontinent).</div></li>
+        <li>Which Wilson cycle stage built the Ouachita Mountains, and which stage opened the Gulf of Mexico?
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>The Ouachitas formed during continental collision as Pangaea assembled. The Gulf of Mexico opened during rifting as Pangaea broke apart.</div></li>
+        <li>Give one way the movement of continents can change Earth’s climate.
+          <br><button class="reveal" type="button" aria-expanded="false">Show answer</button>
+          <div class="answer" hidden>Possible answers: rerouting ocean currents (like the current that isolated Antarctica), creating a dry supercontinent interior, adding carbon dioxide through volcanism, or changing sea level.</div></li>
+      </ol>
+    </div>
+
+    <div class="notebook">
+      <h4>In your notebook</h4>
+      <ol>
+        <li><span class="sketch">Sketch:</span> Draw the Wilson cycle as a loop with six stages. Label each stage with one real-world example from the stepper.</li>
+        <li>Choose two Earth systems (hydrosphere, atmosphere, biosphere) and explain how moving continents can change each one.</li>
+        <li>Tell the Texas story in three or four sentences: what built the Ouachita Mountains, what opened the Gulf of Mexico, and what kind of margin the Texas coast is today.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WRAP-UP ================= -->
+<section class="part" id="wrap" aria-labelledby="wrap-h">
+  <aside class="cues"><div class="cues-inner"><h3>Last step</h3><ul><li>Summary</li><li>Turn in your pages</li></ul></div></aside>
+  <div class="content">
+    <h2 id="wrap-h">Pull it together</h2>
+    <p>At the bottom of your notebook pages, answer this in 3–4 sentences of your own:</p>
+    <div class="callout gold"><p style="font-family:var(--serif);font-size:1.15rem;margin:0">How does density control what happens at each type of plate boundary, and how do those boundaries work together over time to build and break apart supercontinents?</p></div>
+    <p>Then take clear photos of your notebook pages for Parts 1–5 and the summary, and turn them in to the <strong>Unit 4.2 Notes assignment</strong> in Canvas.</p>
+    <h4>Sources</h4>
+    <ul class="sources">
+      <li>Johnson, Affolter, Inkenbrandt &amp; Mosher, <em>An Introduction to Geology</em>, Geosciences LibreTexts (CC BY-NC-SA 4.0): <a href="https://geo.libretexts.org/Bookshelves/Geology/Book%3A_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/02%3A_Plate_Tectonics/2.03%3A_Convergent_Boundaries" target="_blank" rel="noopener">2.3 Convergent Boundaries</a>, <a href="https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/02:_Plate_Tectonics/2.04:_Divergent_Boundaries" target="_blank" rel="noopener">2.4 Divergent Boundaries</a>, <a href="https://geo.libretexts.org/Bookshelves/Geology/Book%3A_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/02%3A_Plate_Tectonics/2.05%3A_Transform_Boudaries" target="_blank" rel="noopener">2.5 Transform Boundaries</a>, and <a href="https://geo.libretexts.org/Bookshelves/Geology/Book%3A_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/02%3A_Plate_Tectonics/2.06%3A_The_Wilson_Cycle" target="_blank" rel="noopener">2.6 The Wilson Cycle</a>.</li>
+      <li>Ewing et al., “A Broadband Investigation of the Texas/Gulf of Mexico Passive Margin,” AGU Fall Meeting abstract, 2012 (<a href="https://ui.adsabs.harvard.edu/abs/2012AGUFM.T53C2733E/abstract" target="_blank" rel="noopener">NASA ADS</a>): timing of the Ouachita collision and Gulf of Mexico rifting.</li>
+      <li>“Geology of the Dallas–Fort Worth Metroplex,” Wikipedia (<a href="https://en.wikipedia.org/wiki/Geology_of_the_Dallas%E2%80%93Fort_Worth_Metroplex" target="_blank" rel="noopener">link</a>): Fort Worth Basin as a foreland basin and the timing of Gulf seafloor spreading.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n,a,txt){ var e=document.createElementNS(NS,n); for (var k in a) e.setAttribute(k,a[k]); if (txt!=null) e.textContent=txt; return e; }
+  function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+  var C = { water:"#5f7b7c", sky:"#e6d8bf", mantle:"#3b1d14", ocean:"#5b4d43", cont:"#a08a66", cont2:"#b39a72", edge:"#d9c79a", magma:"#ec7a34", lava:"#d9452f", light:"#f6efe3", dark:"#2e231b", blue:"#4f8fb0" };
+  var F = "IBM Plex Sans, sans-serif";
+
+  /* ---------- Videos: click to load ---------- */
+  document.querySelectorAll(".vid-load").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + btn.getAttribute("data-yt") + "?autoplay=1&rel=0";
+      f.title = btn.getAttribute("data-title");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true; btn.replaceWith(f); f.focus();
+    });
+  });
+
+  /* ---------- Reveal answers ---------- */
+  document.querySelectorAll(".reveal").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var ans = btn.nextElementSibling, open = btn.getAttribute("aria-expanded") === "true";
+      ans.hidden = open; btn.setAttribute("aria-expanded", String(!open));
+      btn.textContent = open ? "Show answer" : "Hide answer";
+    });
+  });
+
+  /* ---------- Part 1: what happens when plates meet ---------- */
+  var NAMES = {cont:"continental plate", young:"young, warm ocean plate", old:"old, cold ocean plate"};
+  function outcome(a,b){
+    var pair = [a,b].sort().join("+");
+    switch(pair){
+      case "cont+cont": return "Collision. Both continental plates are too buoyant to sink, so they crumple and pile up into high mountains. No volcanic arc forms. Example: the Himalayas.";
+      case "cont+young": return "Subduction. The young ocean plate is still denser than the continent, so it sinks beneath it, making a trench and a volcanic arc on the continent. Young, warm plates are buoyant enough that they often sink at a shallow angle.";
+      case "cont+old": return "Subduction. The old, cold ocean plate is much denser than the continent and sinks steeply beneath it, making a trench and a volcanic arc on the continent. Example: the Andes.";
+      case "old+young": return "Subduction. The old, cold ocean plate is denser, so it sinks beneath the young one. Volcanoes rise from the seafloor and can form an island arc. Example: the Aleutian Islands.";
+      case "young+young":
+      case "old+old": return "Subduction. When two ocean plates of similar age meet, whichever one is a little older, colder, and denser sinks beneath the other, forming a trench and an island arc.";
+    }
+  }
+  document.getElementById("collide").addEventListener("click", function(){
+    var a = document.getElementById("plateA").value, b = document.getElementById("plateB").value;
+    document.getElementById("collideOut").textContent = "A " + NAMES[a] + " meets a " + NAMES[b] + ": " + outcome(a,b);
+  });
+
+  /* ---------- Boundary explorer ---------- */
+  var svg = document.getElementById("sceneSvg");
+  var defs = el("defs",{});
+  defs.appendChild((function(){ var m=el("marker",{id:"arW",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"}); m.appendChild(el("path",{d:"M0 0 L10 5 L0 10z",fill:"#ffffff"})); return m; })());
+  defs.appendChild((function(){ var m=el("marker",{id:"arD",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"}); m.appendChild(el("path",{d:"M0 0 L10 5 L0 10z",fill:C.dark})); return m; })());
+  var rg = el("radialGradient",{id:"mg",cx:"0.5",cy:"0.4",r:"0.6"});
+  rg.appendChild(el("stop",{offset:"0","stop-color":"#ffb04a"})); rg.appendChild(el("stop",{offset:"0.6","stop-color":"#ec7a34","stop-opacity":".8"})); rg.appendChild(el("stop",{offset:"1","stop-color":"#b5341f","stop-opacity":"0"}));
+  defs.appendChild(rg);
+  svg.appendChild(defs);
+  var scene = el("g",{}), quakes = el("g",{}); svg.appendChild(scene); svg.appendChild(quakes);
+  function poly(g,pts,fill,extra){ var a={points:pts,fill:fill}; for (var k in extra) a[k]=extra[k]; g.appendChild(el("polygon",a)); }
+  function rect(g,x,y,w,h,fill){ g.appendChild(el("rect",{x:x,y:y,width:w,height:h,fill:fill})); }
+  function arrow(g,x1,y1,x2,y2,dark){ g.appendChild(el("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:dark?C.dark:"#ffffff","stroke-width":"4","marker-end":"url(#"+(dark?"arD":"arW")+")"})); }
+  function label(g,x,y,t,dark,anchor,lx,ly){
+    if (lx!=null) g.appendChild(el("line",{x1:x,y1:y+3,x2:lx,y2:ly,stroke:dark?C.dark:C.light,"stroke-width":"1.2"}));
+    g.appendChild(el("text",{x:x,y:y,fill:dark?C.dark:C.light,"font-size":"14","font-family":F,"text-anchor":anchor||"middle","font-weight":"500"},t));
+  }
+  function magma(g,cx,cy,rx,ry){ g.appendChild(el("ellipse",{cx:cx,cy:cy,rx:rx,ry:ry,fill:"url(#mg)"})); }
+  function riser(g,d){ g.appendChild(el("path",{d:d,stroke:C.magma,"stroke-width":"6",fill:"none","stroke-linecap":"round"})); }
+  function volcano(g,x,base,top,w){ poly(g,(x-w)+","+base+" "+x+","+top+" "+(x+w)+","+base,"#6b4a3a",{stroke:"#3b2a1f"}); poly(g,(x-6)+","+(top+8)+" "+x+","+top+" "+(x+6)+","+(top+8),C.lava); }
+
+  var SCENES = {
+    rift:{ title:"Continental rift: a continent being pulled apart",
+      draw:function(g){
+        rect(g,0,0,640,300,C.sky); rect(g,0,190,640,110,C.mantle); magma(g,320,222,95,40);
+        poly(g,"0,80 262,80 300,190 0,190",C.cont,{stroke:C.edge});
+        poly(g,"378,80 640,80 640,190 340,190",C.cont,{stroke:C.edge});
+        poly(g,"276,120 364,120 340,190 300,190",C.cont2,{stroke:C.edge});
+        riser(g,"M322 205 L326 150 L328 112"); volcano(g,330,121,98,14);
+        arrow(g,160,58,80,58,true); arrow(g,480,58,560,58,true);
+        label(g,320,64,"Rift valley",true); label(g,170,236,"Normal faults",false,"middle",276,150);
+        g.appendChild(el("line",{x1:170,y1:236,x2:358,y2:150,stroke:C.light,"stroke-width":"1.2"}));
+        label(g,120,146,"Continental crust",false); label(g,320,286,"Decompression melting",false);
+      },
+      quakes:[[268,100,0],[284,140,0],[294,172,0],[372,98,0],[356,142,0],[346,172,0],[320,160,0]],
+      facts:[["Motion","Plates move apart"],["Crust","Continental crust stretched and thinned"],["Features","Rift valley, normal faults, volcanoes"],["Earthquakes","Shallow, along the rift"],["Volcanoes","Yes (decompression melting)"],["Example","East African Rift; Basin and Range"]]
+    },
+    ridge:{ title:"Mid-ocean ridge: new ocean crust forming",
+      draw:function(g){
+        rect(g,0,0,640,300,C.mantle); rect(g,0,0,640,100,C.water); magma(g,320,205,110,50);
+        poly(g,"0,122 300,96 314,100 314,150 0,176",C.ocean,{stroke:"#8a7a6c"});
+        poly(g,"640,122 340,96 326,100 326,150 640,176",C.ocean,{stroke:"#8a7a6c"});
+        rect(g,314,100,12,70,C.magma);
+        poly(g,"294,96 300,80 306,96","#2b2421"); g.appendChild(el("path",{d:"M300 80 C296 66 306 58 300 44 C296 34 304 28 300 18",stroke:"#2b2421","stroke-width":"6",fill:"none",opacity:".8"}));
+        arrow(g,220,145,110,154); arrow(g,420,145,530,154);
+        label(g,320,24,"Mid-ocean ridge",false); label(g,170,52,"Hydrothermal vent",false,"middle",292,60);
+        label(g,120,206,"Oceanic plate",false); label(g,320,288,"Decompression melting",false);
+      },
+      quakes:[[318,108,0],[322,126,0],[309,103,0],[332,106,0],[316,140,0]],
+      facts:[["Motion","Plates move apart"],["Crust","New ocean crust is made"],["Features","Mid-ocean ridge, rift valley, hydrothermal vents, magnetic stripes"],["Earthquakes","Shallow, along the ridge"],["Volcanoes","Yes, mostly underwater"],["Example","Mid-Atlantic Ridge; Iceland"]]
+    },
+    oc:{ title:"Ocean–continent subduction zone",
+      draw:function(g){
+        rect(g,0,0,640,300,C.mantle); rect(g,0,0,340,100,C.water); rect(g,340,0,300,100,C.sky);
+        poly(g,"0,100 300,108 330,118 560,300 520,300 318,150 0,132",C.ocean,{stroke:"#8a7a6c"});
+        poly(g,"334,112 380,70 440,56 640,50 640,170 470,170 380,132",C.cont,{stroke:C.edge});
+        riser(g,"M470 232 C468 190 474 120 470 46"); magma(g,470,236,34,16);
+        volcano(g,470,58,22,26);
+        arrow(g,120,92,220,96); arrow(g,600,40,540,40,true);
+        label(g,300,40,"Trench",false,"middle",330,112); label(g,560,22,"Volcanic arc",true,"middle",486,30);
+        label(g,170,212,"Ocean plate sinks",false); label(g,560,215,"Flux melting",false,"middle",484,232);
+        label(g,560,140,"Continent",true);
+      },
+      quakes:[[336,124,0],[352,134,0],[372,148,0],[396,168,1],[420,186,1],[444,206,1],[470,228,2],[492,248,2],[514,266,2],[534,284,2]],
+      facts:[["Motion","Plates move together"],["Crust","Ocean crust is destroyed"],["Features","Trench, volcanic arc of mountains on the continent"],["Earthquakes","Shallow to deep, in a band that slopes down along the slab"],["Volcanoes","Yes (flux melting)"],["Example","Andes Mountains; Cascade Range"]]
+    },
+    oo:{ title:"Ocean–ocean subduction zone",
+      draw:function(g){
+        rect(g,0,0,640,300,C.mantle); rect(g,0,0,640,30,C.sky); rect(g,0,30,640,72,C.water);
+        poly(g,"0,104 300,110 330,120 560,300 520,300 318,152 0,136",C.ocean,{stroke:"#8a7a6c"});
+        poly(g,"338,108 640,104 640,140 430,146 350,124","#6d5e52",{stroke:"#8a7a6c"});
+        riser(g,"M470 232 C468 190 474 130 470 40"); magma(g,470,236,34,16);
+        volcano(g,470,108,14,36);
+        arrow(g,120,96,220,100); 
+        label(g,300,62,"Trench",false,"middle",330,114); label(g,570,20,"Island arc",true,"middle",486,24);
+        label(g,170,214,"Older, denser plate sinks",false); label(g,560,215,"Flux melting",false,"middle",484,232);
+      },
+      quakes:[[336,124,0],[352,134,0],[372,148,0],[396,168,1],[420,186,1],[444,206,1],[470,228,2],[492,248,2],[514,266,2],[534,284,2]],
+      facts:[["Motion","Plates move together"],["Crust","Ocean crust is destroyed"],["Features","Trench, island arc"],["Earthquakes","Shallow to deep, in a band that slopes down along the slab"],["Volcanoes","Yes (flux melting)"],["Example","Aleutian Islands; Lesser Antilles"]]
+    },
+    cc:{ title:"Continent–continent collision",
+      draw:function(g){
+        rect(g,0,0,640,300,C.sky); rect(g,0,210,640,90,C.mantle);
+        poly(g,"0,90 240,86 280,60 300,30 320,14 320,272 280,250 240,210 0,210",C.cont,{stroke:C.edge});
+        poly(g,"640,90 440,86 400,58 380,30 360,8 340,26 320,14 320,272 360,270 400,250 440,210 640,210",C.cont2,{stroke:C.edge});
+        g.appendChild(el("path",{d:"M250 120 L280 100 L300 120 L320 96 L340 120 L360 98 L390 122 M240 160 L280 140 L300 160 L320 136 L340 160 L360 138 L400 162",stroke:"#6b5a4c","stroke-width":"2",fill:"none"}));
+        arrow(g,60,150,150,150); arrow(g,580,150,490,150);
+        label(g,500,40,"High mountains, no volcanoes",true,"middle",400,52); label(g,320,292,"Thickened crust (mountain root)",false);
+        label(g,110,200,"Continent",false); label(g,530,200,"Continent",false);
+      },
+      quakes:[[200,110,0],[262,132,0],[300,98,0],[340,150,0],[380,118,0],[420,140,1],[282,186,1],[360,196,1],[470,110,0],[160,124,0],[230,176,1],[410,180,0]],
+      facts:[["Motion","Plates move together"],["Crust","Neither continent subducts; crust thickens"],["Features","Very high mountains, folded and stacked rock, thick crust"],["Earthquakes","Shallow to intermediate, spread over a broad area"],["Volcanoes","Almost none"],["Example","Himalayas; Alps"]]
+    },
+    tf:{ title:"Transform boundary, seen from above",
+      draw:function(g){
+        rect(g,0,0,640,150,C.cont); rect(g,0,150,640,150,C.cont2);
+        g.appendChild(el("path",{d:"M240 0 C250 50 280 110 300 150 L380 150 C400 200 420 250 430 300",stroke:C.blue,"stroke-width":"6",fill:"none"}));
+        g.appendChild(el("path",{d:"M0 150 C80 146 160 154 240 150 S400 146 480 151 S600 152 640 149",stroke:"#3b2a1f","stroke-width":"3",fill:"none"}));
+        arrow(g,200,70,90,70,true); arrow(g,440,230,550,230,true);
+        label(g,20,28,"Map view (from above)",true,"start"); label(g,560,128,"Transform fault",true,"middle",560,148);
+        label(g,190,128,"Offset stream",true,"middle",300,148);
+      },
+      quakes:[[60,150,0],[150,152,0],[230,149,0],[330,151,0],[420,149,0],[500,152,0],[590,148,0]],
+      facts:[["Motion","Plates slide past each other horizontally"],["Crust","Neither made nor destroyed"],["Features","Strike-slip fault, offset streams and roads; fracture zones on the seafloor"],["Earthquakes","Shallow, along the fault"],["Volcanoes","Little or none"],["Example","San Andreas Fault"]]
+    }
+  };
+  var QCOL = ["#ffd166","#ec7a34","#b5341f"];
+  var current = "rift", showQ = false;
+  function render(){
+    var s = SCENES[current]; clear(scene); clear(quakes);
+    s.draw(scene);
+    document.getElementById("sceneTitle").textContent = s.title;
+    if (showQ) s.quakes.forEach(function(q){ quakes.appendChild(el("circle",{cx:q[0],cy:q[1],r:6,fill:QCOL[q[2]],stroke:"#2b2421","stroke-width":"1.2"})); });
+    var tb = document.querySelector("#sceneFacts tbody"); tb.innerHTML = "";
+    s.facts.forEach(function(r){ var tr=document.createElement("tr"); var th=document.createElement("th"); th.scope="row"; th.textContent=r[0]; var td=document.createElement("td"); td.textContent=r[1]; tr.appendChild(th); tr.appendChild(td); tb.appendChild(tr); });
+  }
+  var tabs = document.querySelectorAll(".tabx");
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      current = t.getAttribute("data-scene");
+      tabs.forEach(function(x){ x.setAttribute("aria-selected", String(x===t)); });
+      render();
+    });
+  });
+  document.getElementById("quakeBtn").addEventListener("click", function(){
+    showQ = !showQ; this.setAttribute("aria-pressed", String(showQ));
+    this.textContent = showQ ? "Hide earthquakes" : "Show earthquakes";
+    document.getElementById("quakeLegend").hidden = !showQ; render();
+  });
+  render();
+
+  /* ---------- Wilson cycle stepper ---------- */
+  var wsvg = document.getElementById("wilsonSvg"), wg = el("g",{}); wsvg.appendChild(wg);
+  function base(g, ocean){ rect(g,0,0,640,230,C.sky); rect(g,0,150,640,80,C.mantle); if (ocean) rect(g,ocean[0],100,ocean[1]-ocean[0],30,C.water); }
+  var STAGES = [
+    { t:"Stage 1: Supercontinent. The continents are joined in one giant landmass. Its interior is far from the ocean, so it tends to be dry. Example: Pangaea (began breaking apart about 200 million years ago) and Rodinia before it. Texas: in the middle of Pangaea, next to the newly built Ouachita Mountains.",
+      draw:function(g){ base(g); poly(g,"40,90 600,90 600,150 40,150",C.cont,{stroke:C.edge}); label(g,320,126,"Supercontinent",false); } },
+    { t:"Stage 2: Continental rift. Heat builds up beneath the supercontinent, the crust stretches and thins, and a rift valley forms with volcanoes. Example today: the East African Rift. Texas: around 200 million years ago, rifting began stretching the crust along what is now the Texas coast.",
+      draw:function(g){ base(g); magma(g,320,170,90,30); poly(g,"40,90 290,90 300,120 300,150 40,150",C.cont,{stroke:C.edge}); poly(g,"600,90 350,90 340,120 340,150 600,150",C.cont,{stroke:C.edge}); arrow(g,200,70,110,70,true); arrow(g,440,70,530,70,true); label(g,320,80,"Rift",true); } },
+    { t:"Stage 3: Young ocean. The continent splits, seawater floods in, and a new, narrow ocean with a spreading ridge forms. Example today: the Red Sea. Texas: by about 165 million years ago, the Gulf of Mexico had begun to open.",
+      draw:function(g){ base(g,[250,390]); poly(g,"250,130 390,130 390,150 250,150",C.ocean); poly(g,"10,90 250,90 250,150 10,150",C.cont,{stroke:C.edge}); poly(g,"630,90 390,90 390,150 630,150",C.cont,{stroke:C.edge}); rect(g,316,118,8,32,C.magma); arrow(g,150,70,60,70,true); arrow(g,490,70,580,70,true); label(g,320,80,"Narrow new ocean",true); } },
+    { t:"Stage 4: Wide ocean. Seafloor spreading widens the ocean. The continents’ edges are no longer plate boundaries; they are passive margins collecting sediment. Example today: the Atlantic Ocean. Texas: the Texas Gulf Coast is a passive margin today.",
+      draw:function(g){ base(g,[130,510]); poly(g,"130,130 510,130 510,150 130,150",C.ocean); poly(g,"0,90 130,90 130,150 0,150",C.cont,{stroke:C.edge}); poly(g,"640,90 510,90 510,150 640,150",C.cont,{stroke:C.edge}); rect(g,316,118,8,32,C.magma); label(g,320,80,"Wide ocean with a mid-ocean ridge",true); label(g,70,190,"Passive margin",false); label(g,570,190,"Passive margin",false); } },
+    { t:"Stage 5: Ocean closes. Old, cold, dense seafloor begins to subduct at a trench. Subduction now destroys seafloor faster than the ridge makes it, so the ocean shrinks. Example today: the Pacific Ocean, ringed by subduction zones.",
+      draw:function(g){ base(g,[150,482]); poly(g,"150,130 450,130 480,150 520,225 500,228 450,170 150,150",C.ocean); poly(g,"0,90 150,90 150,150 0,150",C.cont,{stroke:C.edge}); poly(g,"640,90 480,90 470,120 500,150 640,150",C.cont,{stroke:C.edge}); volcano(g,560,92,62,22); arrow(g,300,70,400,70,true); label(g,300,52,"Ocean shrinks",true); label(g,560,52,"Volcanic arc",true); } },
+    { t:"Stage 6: Collision. The ocean closes completely, the continents collide, and a mountain range rises along the seam. A new supercontinent forms, and the cycle starts again. Example today: the Himalayas. Texas: about 310 to 290 million years ago, Gondwana collided with North America and built the Ouachita Mountains.",
+      draw:function(g){ base(g); poly(g,"40,90 280,90 300,50 320,30 320,190 300,170 280,150 40,150",C.cont,{stroke:C.edge}); poly(g,"600,90 360,90 340,48 320,30 320,190 340,170 360,150 600,150",C.cont2,{stroke:C.edge}); arrow(g,120,70,210,70,true); arrow(g,520,70,430,70,true); label(g,320,22,"Mountains",true); } }
+  ];
+  var wi = 0;
+  function wRender(){
+    clear(wg); STAGES[wi].draw(wg);
+    document.getElementById("wText").textContent = STAGES[wi].t;
+    document.getElementById("wCount").textContent = "Stage " + (wi+1) + " of " + STAGES.length;
+    document.getElementById("wilsonTitle").textContent = STAGES[wi].t.split(".")[0];
+    document.getElementById("wPrev").disabled = wi === 0;
+    document.getElementById("wNext").textContent = wi === STAGES.length-1 ? "Back to stage 1" : "Next stage";
+  }
+  document.getElementById("wPrev").addEventListener("click", function(){ if (wi>0){ wi--; wRender(); } });
+  document.getElementById("wNext").addEventListener("click", function(){ wi = (wi+1) % STAGES.length; wRender(); });
+  wRender();
+
+  window.__42 = { scenes:Object.keys(SCENES), stage:function(){ return wi; } };
+})();
+</script>
+</body>
+</html>
